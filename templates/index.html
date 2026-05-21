@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% block title %}PlaceReady — Cloud Placement Portal{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-bg-grid"></div>
+  <div class="container">
+    <div class="row align-items-center min-vh-80">
+      <div class="col-lg-6">
+        <div class="hero-badge mb-3">
+          <i class="fab fa-aws me-2"></i>Powered by Amazon Web Services
+        </div>
+        <h1 class="hero-title">
+          Your Cloud-Based<br/>
+          <span class="hero-accent">Placement Portal</span>
+        </h1>
+        <p class="hero-subtitle">
+          Upload resumes, share interview notes, host your portfolio, and land your dream job — all backed by AWS cloud infrastructure.
+        </p>
+        <div class="hero-actions d-flex gap-3 flex-wrap">
+          <a href="{{ url_for('register') }}" class="btn btn-primary-custom btn-lg">
+            <i class="fas fa-rocket me-2"></i>Get Started Free
+          </a>
+          <a href="{{ url_for('notes') }}" class="btn btn-outline-custom btn-lg">
+            <i class="fas fa-book-open me-2"></i>Browse Notes
+          </a>
+        </div>
+        <div class="hero-stats mt-4 d-flex gap-4 flex-wrap">
+          <div class="stat-item">
+            <span class="stat-num">AWS</span>
+            <span class="stat-label">Cloud Hosted</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">S3</span>
+            <span class="stat-label">Secure Storage</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">IAM</span>
+            <span class="stat-label">Secured Access</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-block">
+        <div class="hero-visual">
+          <div class="cloud-card card-1">
+            <i class="fas fa-file-pdf"></i>
+            <span>Resume Uploaded</span>
+            <small>→ S3 Bucket</small>
+          </div>
+          <div class="cloud-card card-2">
+            <i class="fas fa-database"></i>
+            <span>DB Connected</span>
+            <small>→ AWS RDS</small>
+          </div>
+          <div class="cloud-card card-3">
+            <i class="fas fa-shield-alt"></i>
+            <span>IAM Secured</span>
+            <small>→ Admin Access</small>
+          </div>
+          <div class="hero-arch-diagram">
+            <div class="arch-node">EC2</div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-node">Flask</div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-node">S3 + RDS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <h2 class="section-title">Everything You Need</h2>
+      <p class="section-subtitle">8 modules, 4 members, one complete cloud platform</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-globe"></i></div>
+          <h5>Static Website</h5>
+          <p>Professional landing pages hosted on AWS S3 Static Hosting</p>
+          <span class="feature-tag">Module 1</span>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-id-card"></i></div>
+          <h5>Portfolio Hosting</h5>
+          <p>Personal portfolio pages with skills, projects, and resume links</p>
+          <span class="feature-tag">Module 2</span>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-upload"></i></div>
+          <h5>File Upload</h5>
+          <p>Upload resumes and PDFs directly to AWS S3 buckets</p>
+          <span class="feature-tag">Module 3</span>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-link"></i></div>
+          <h5>Resume Hosting</h5>
+          <p>Public resume URLs you can share with recruiters instantly</p>
+          <span class="feature-tag">Module 4</span>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-book"></i></div>
+          <h5>Notes Sharing</h5>
+          <p>Share DSA, DBMS, and interview prep notes with your batch</p>
+          <span class="feature-tag">Module 5</span>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-database"></i></div>
+          <h5>Separate DB Server</h5>
+          <p>MySQL/RDS database running independently from app server</p>
+          <span class="feature-tag">Module 6</span>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+          <h5>Backup Storage</h5>
+          <p>Automated S3 backups with disaster recovery support</p>
+          <span class="feature-tag">Module 7</span>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-user-shield"></i></div>
+          <h5>Secure Admin</h5>
+          <p>IAM-secured admin panel to manage users and files</p>
+          <span class="feature-tag">Module 8</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Architecture Section -->
+<section class="arch-section py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <h2 class="section-title">Cloud Architecture</h2>
+      <p class="section-subtitle">Production-grade AWS infrastructure</p>
+    </div>
+    <div class="arch-flow">
+      <div class="arch-row">
+        <div class="arch-box user-box"><i class="fas fa-users"></i><span>Students</span></div>
+        <div class="arch-line">→</div>
+        <div class="arch-box ec2-box"><i class="fab fa-aws"></i><span>EC2 Instance<br/><small>Flask App</small></span></div>
+        <div class="arch-line">→</div>
+        <div class="arch-box s3-box"><i class="fas fa-bucket"></i><span>S3 Buckets<br/><small>Resumes + Notes</small></span></div>
+      </div>
+      <div class="arch-row mt-3">
+        <div class="arch-box admin-box"><i class="fas fa-user-tie"></i><span>Admin</span></div>
+        <div class="arch-line">→</div>
+        <div class="arch-box iam-box"><i class="fas fa-key"></i><span>IAM Role<br/><small>Secure Access</small></span></div>
+        <div class="arch-line">→</div>
+        <div class="arch-box rds-box"><i class="fas fa-database"></i><span>RDS MySQL<br/><small>User Data</small></span></div>
+      </div>
+      <div class="arch-row mt-3">
+        <div class="arch-box invisible-box"></div>
+        <div class="arch-line invisible-line"></div>
+        <div class="arch-box ec2-box"><i class="fas fa-sync"></i><span>Backup Job<br/><small>Cron Daily</small></span></div>
+        <div class="arch-line">→</div>
+        <div class="arch-box backup-box"><i class="fas fa-archive"></i><span>Backup Bucket<br/><small>Disaster Recovery</small></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5">
+  <div class="container text-center">
+    <h2 class="cta-title">Ready to get placed?</h2>
+    <p class="cta-sub">Join the portal, upload your resume, and start preparing today.</p>
+    <a href="{{ url_for('register') }}" class="btn btn-primary-custom btn-lg">
+      <i class="fas fa-user-plus me-2"></i>Create Your Account
+    </a>
+  </div>
+</section>
+
+{% endblock %}

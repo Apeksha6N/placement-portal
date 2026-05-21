@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel — PlaceReady{% endblock %}
+{% block content %}
+<section class="admin-section py-4">
+  <div class="container">
+    <div class="admin-header mb-4">
+      <h2><i class="fas fa-user-shield me-3"></i>Admin Dashboard</h2>
+      <p>Secured via IAM roles · Full portal control</p>
+    </div>
+
+    <!-- Admin Stats -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-3">
+        <div class="stat-card admin-stat">
+          <div class="stat-card-icon"><i class="fas fa-users"></i></div>
+          <div class="stat-card-val">{{ user_count }}</div>
+          <div class="stat-card-label">Total Students</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-card admin-stat">
+          <div class="stat-card-icon"><i class="fas fa-file-upload"></i></div>
+          <div class="stat-card-val">{{ file_count }}</div>
+          <div class="stat-card-label">Total Uploads</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-card admin-stat">
+          <div class="stat-card-icon"><i class="fab fa-aws"></i></div>
+          <div class="stat-card-val">S3</div>
+          <div class="stat-card-label">Cloud Storage</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-card admin-stat">
+          <form method="POST" action="{{ url_for('trigger_backup') }}" class="d-flex flex-column align-items-center w-100">
+            <div class="stat-card-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+            <div class="stat-card-val">Backup</div>
+            <button type="submit" class="btn btn-sm btn-primary-custom mt-1">Run Backup Now</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Uploads -->
+    <div class="dashboard-card mb-4">
+      <div class="dashboard-card-header">
+        <h5><i class="fas fa-clock me-2"></i>Recent Uploads</h5>
+      </div>
+      <div class="table-responsive">
+        <table class="table dashboard-table">
+          <thead>
+            <tr><th>File</th><th>Type</th><th>Student</th><th>Email</th><th>Date</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            {% for f in recent_uploads %}
+            <tr>
+              <td>{{ f.filename }}</td>
+              <td><span class="badge-type badge-{{ f.file_type }}">{{ f.file_type|title }}</span></td>
+              <td>{{ f.name }}</td>
+              <td>{{ f.email }}</td>
+              <td>{{ f.uploaded_at.strftime('%d %b %Y') if f.uploaded_at else '—' }}</td>
+              <td>
+                <a href="{{ f.s3_url }}" target="_blank" class="btn btn-xs btn-outline-custom me-1">View</a>
+                <form method="POST" action="{{ url_for('admin_delete_file', file_id=f.id) }}" style="display:inline">
+                  <button type="submit" class="btn btn-xs btn-danger-custom"
+                    onclick="return confirm('Delete this file from S3 and DB?')">Delete</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- All Users -->
+    <div class="dashboard-card">
+      <div class="dashboard-card-header">
+        <h5><i class="fas fa-users me-2"></i>All Registered Students</h5>
+      </div>
+      <div class="table-responsive">
+        <table class="table dashboard-table">
+          <thead>
+            <tr><th>Name</th><th>Email</th><th>Branch</th><th>Year</th><th>Joined</th><th>Links</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            {% for u in all_users %}
+            <tr>
+              <td>{{ u.name }}</td>
+              <td>{{ u.email }}</td>
+              <td>{{ u.branch }}</td>
+              <td>{{ u.year }}</td>
+              <td>{{ u.created_at.strftime('%d %b %Y') if u.created_at else '—' }}</td>
+              <td>
+                <a href="{{ url_for('portfolio', user_id=u.id) }}" class="btn btn-xs btn-outline-custom me-1">Portfolio</a>
+                <a href="{{ url_for('view_resume', user_id=u.id) }}" class="btn btn-xs btn-outline-custom">Resume</a>
+              </td>
+              <td>
+                <form method="POST" action="{{ url_for('admin_delete_user', user_id=u.id) }}" style="display:inline">
+                  <button type="submit" class="btn btn-xs btn-danger-custom"
+                    onclick="return confirm('Remove this user and all their files?')">Remove</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

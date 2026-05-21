@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Upload File — PlaceReady{% endblock %}
+{% block content %}
+<section class="upload-section py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-7">
+        <div class="auth-card">
+          <div class="auth-header">
+            <div class="auth-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+            <h2>Upload a File</h2>
+            <p>Resumes and notes are securely stored in AWS S3</p>
+          </div>
+
+          <form method="POST" enctype="multipart/form-data" id="uploadForm">
+            <div class="mb-3">
+              <label class="form-label">File Type</label>
+              <div class="file-type-selector d-flex gap-3">
+                <label class="file-type-btn">
+                  <input type="radio" name="file_type" value="resume" checked/>
+                  <span><i class="fas fa-file-pdf me-2"></i>Resume</span>
+                </label>
+                <label class="file-type-btn">
+                  <input type="radio" name="file_type" value="notes"/>
+                  <span><i class="fas fa-book me-2"></i>Notes / PDF</span>
+                </label>
+                <label class="file-type-btn">
+                  <input type="radio" name="file_type" value="other"/>
+                  <span><i class="fas fa-file me-2"></i>Other</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Choose File</label>
+              <div class="drop-zone" id="dropZone">
+                <div class="drop-zone-inner">
+                  <i class="fas fa-cloud-upload-alt drop-icon"></i>
+                  <p>Drag & drop your file here or <span class="browse-link">browse</span></p>
+                  <small>Supported: PDF, DOC, DOCX, TXT, JPG, PNG · Max 10MB</small>
+                </div>
+                <input type="file" name="file" id="fileInput" class="drop-zone-input"
+                       accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png"/>
+              </div>
+              <div id="fileName" class="file-name-display mt-2" style="display:none;"></div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">Description (optional)</label>
+              <textarea name="description" class="form-control form-control-custom" rows="2"
+                        placeholder="e.g. My updated resume for software roles, DSA notes for FAANG prep..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary-custom w-100" id="submitBtn">
+              <i class="fas fa-rocket me-2"></i>Upload to AWS S3
+            </button>
+          </form>
+
+          <div class="upload-note mt-3">
+            <i class="fab fa-aws me-2"></i>
+            Files are uploaded directly to your S3 bucket: <code>placement-resumes / placement-notes</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script>
+const dropZone  = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+const fileNameDiv = document.getElementById('fileName');
+
+dropZone.addEventListener('click', () => fileInput.click());
+
+dropZone.addEventListener('dragover', e => {
+  e.preventDefault();
+  dropZone.classList.add('drag-over');
+});
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.classList.remove('drag-over');
+  fileInput.files = e.dataTransfer.files;
+  showFileName(fileInput.files[0].name);
+});
+
+fileInput.addEventListener('change', () => {
+  if (fileInput.files.length) showFileName(fileInput.files[0].name);
+});
+
+function showFileName(name) {
+  fileNameDiv.style.display = 'block';
+  fileNameDiv.innerHTML = `<i class="fas fa-check-circle me-2 text-success"></i>${name}`;
+}
+
+document.getElementById('uploadForm').addEventListener('submit', () => {
+  const btn = document.getElementById('submitBtn');
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Uploading to S3...';
+  btn.disabled = true;
+});
+</script>
+{% endblock %}

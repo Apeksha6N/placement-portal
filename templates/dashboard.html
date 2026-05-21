@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — PlaceReady{% endblock %}
+{% block content %}
+<section class="dashboard-section py-4">
+  <div class="container">
+    <!-- Welcome Bar -->
+    <div class="dashboard-welcome mb-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+          <h2 class="welcome-title">Welcome back, <span class="accent">{{ session['user_name'] }}</span> 👋</h2>
+          <p class="welcome-sub">{{ user.branch }} · {{ user.year }}</p>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="{{ url_for('upload_file') }}" class="btn btn-primary-custom">
+            <i class="fas fa-upload me-2"></i>Upload File
+          </a>
+          <a href="{{ url_for('portfolio', user_id=session['user_id']) }}" class="btn btn-outline-custom">
+            <i class="fas fa-id-card me-2"></i>My Portfolio
+          </a>
+          <a href="{{ url_for('edit_portfolio') }}" class="btn btn-outline-custom">
+            <i class="fas fa-pen me-2"></i>Edit Profile
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-card-icon"><i class="fas fa-file-pdf"></i></div>
+          <div class="stat-card-val">{{ files|selectattr('file_type','equalto','resume')|list|length }}</div>
+          <div class="stat-card-label">Resumes</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-card-icon"><i class="fas fa-book"></i></div>
+          <div class="stat-card-val">{{ files|selectattr('file_type','equalto','notes')|list|length }}</div>
+          <div class="stat-card-label">Notes</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <div class="stat-card-icon"><i class="fas fa-cloud"></i></div>
+          <div class="stat-card-val">S3</div>
+          <div class="stat-card-label">Cloud Storage</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card">
+          <a href="{{ url_for('view_resume', user_id=session['user_id']) }}" class="stat-card-icon"><i class="fas fa-link"></i></a>
+          <div class="stat-card-val">URL</div>
+          <div class="stat-card-label"><a href="{{ url_for('view_resume', user_id=session['user_id']) }}">My Resume Link</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- My Files Table -->
+    <div class="dashboard-card">
+      <div class="dashboard-card-header d-flex justify-content-between align-items-center">
+        <h5><i class="fas fa-folder-open me-2"></i>My Uploads</h5>
+        <a href="{{ url_for('upload_file') }}" class="btn btn-sm btn-primary-custom">
+          <i class="fas fa-plus me-1"></i>New Upload
+        </a>
+      </div>
+      {% if files %}
+      <div class="table-responsive">
+        <table class="table dashboard-table">
+          <thead>
+            <tr>
+              <th>File Name</th>
+              <th>Type</th>
+              <th>Description</th>
+              <th>Uploaded</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for f in files %}
+            <tr>
+              <td><i class="fas fa-file-pdf me-2 text-accent"></i>{{ f.filename }}</td>
+              <td><span class="badge-type badge-{{ f.file_type }}">{{ f.file_type|title }}</span></td>
+              <td>{{ f.description or '—' }}</td>
+              <td>{{ f.uploaded_at.strftime('%d %b %Y') if f.uploaded_at else '—' }}</td>
+              <td>
+                <a href="{{ f.s3_url }}" target="_blank" class="btn btn-xs btn-outline-custom">
+                  <i class="fas fa-external-link-alt"></i> View
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <p>No files uploaded yet.</p>
+        <a href="{{ url_for('upload_file') }}" class="btn btn-primary-custom">Upload Your First File</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

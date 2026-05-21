@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ user.name }} — Portfolio{% endblock %}
+{% block content %}
+<section class="portfolio-section py-5">
+  <div class="container">
+    <div class="portfolio-header mb-5">
+      <div class="portfolio-avatar">{{ user.name[0].upper() }}</div>
+      <h1 class="portfolio-name">{{ user.name }}</h1>
+      <p class="portfolio-branch">{{ user.branch }} · {{ user.year }}</p>
+      {% if resume %}
+      <a href="{{ resume.s3_url }}" target="_blank" class="btn btn-primary-custom mt-2">
+        <i class="fas fa-download me-2"></i>Download Resume
+      </a>
+      <a href="{{ url_for('view_resume', user_id=user.id) }}" class="btn btn-outline-custom mt-2 ms-2">
+        <i class="fas fa-link me-2"></i>Resume URL
+      </a>
+      {% endif %}
+      {% if pinfo %}
+        {% if pinfo.linkedin %}<a href="{{ pinfo.linkedin }}" target="_blank" class="btn btn-outline-custom mt-2 ms-2"><i class="fab fa-linkedin me-2"></i>LinkedIn</a>{% endif %}
+        {% if pinfo.github %}<a href="{{ pinfo.github }}" target="_blank" class="btn btn-outline-custom mt-2 ms-2"><i class="fab fa-github me-2"></i>GitHub</a>{% endif %}
+      {% endif %}
+    </div>
+
+    <div class="row g-4">
+      {% if pinfo and pinfo.bio %}
+      <div class="col-md-12">
+        <div class="portfolio-card">
+          <h5><i class="fas fa-user me-2"></i>About</h5>
+          <p>{{ pinfo.bio }}</p>
+        </div>
+      </div>
+      {% endif %}
+      {% if pinfo and pinfo.skills %}
+      <div class="col-md-6">
+        <div class="portfolio-card">
+          <h5><i class="fas fa-code me-2"></i>Skills</h5>
+          <div class="skills-list">
+            {% for skill in pinfo.skills.split(',') %}
+            <span class="skill-tag">{{ skill.strip() }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      {% endif %}
+      {% if pinfo and pinfo.projects %}
+      <div class="col-md-6">
+        <div class="portfolio-card">
+          <h5><i class="fas fa-project-diagram me-2"></i>Projects</h5>
+          <ul class="project-list">
+            {% for proj in pinfo.projects.split('\n') %}
+            {% if proj.strip() %}<li>{{ proj.strip() }}</li>{% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    {% if session.get('user_id') == user.id %}
+    <div class="text-center mt-4">
+      <a href="{{ url_for('edit_portfolio') }}" class="btn btn-outline-custom">
+        <i class="fas fa-edit me-2"></i>Edit Portfolio
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

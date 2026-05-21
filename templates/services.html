@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Services — PlaceReady{% endblock %}
+{% block content %}
+<section class="page-hero py-5">
+  <div class="container text-center">
+    <h1 class="page-hero-title">Our Services</h1>
+    <p class="page-hero-sub">8 cloud-powered modules for placement readiness</p>
+  </div>
+</section>
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      {% set services = [
+        ('fas fa-globe','Static Website Hosting','Professional placement portal landing pages hosted on AWS S3 Static Website Hosting with global CDN access.','Module 1 · S3 Static Hosting'),
+        ('fas fa-id-card','Portfolio Hosting','Personal portfolio pages with skills, projects, and resume links hosted on EC2 instance.','Module 2 · EC2 Hosting'),
+        ('fas fa-upload','Resume File Upload','Secure resume upload pipeline: Browser → EC2 Flask → S3 Bucket with file type validation.','Module 3 · S3 Upload'),
+        ('fas fa-link','Resume Public URL','Every uploaded resume gets a shareable public URL: portal/resume/[user_id]','Module 4 · Resume Hosting'),
+        ('fas fa-book','Notes Sharing','Upload DSA, DBMS, and interview prep notes to S3 with metadata in RDS for searchable access.','Module 5 · S3 + RDS'),
+        ('fas fa-database','Separate DB Server','MySQL database running on a separate RDS instance, decoupled from the application server.','Module 6 · AWS RDS'),
+        ('fas fa-cloud-upload-alt','Backup Storage','Automated daily backup copying all S3 files to a dedicated backup bucket for disaster recovery.','Module 7 · S3 Backup'),
+        ('fas fa-user-shield','Secure Admin Access','Admin panel protected by IAM roles and security groups. Full file and user management.','Module 8 · IAM Security'),
+      ] %}
+      {% for icon, title, desc, tag in services %}
+      <div class="col-md-6 col-lg-3">
+        <div class="feature-card h-100">
+          <div class="feature-icon"><i class="{{ icon }}"></i></div>
+          <h5>{{ title }}</h5>
+          <p>{{ desc }}</p>
+          <span class="feature-tag">{{ tag }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

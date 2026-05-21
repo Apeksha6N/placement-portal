@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ resume.name }}'s Resume{% endblock %}
+{% block content %}
+<section class="resume-view-section py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="resume-card">
+          <div class="resume-header">
+            <div class="resume-avatar">{{ resume.name[0].upper() }}</div>
+            <div>
+              <h2>{{ resume.name }}</h2>
+              <p>{{ resume.branch }} · {{ resume.year }}</p>
+              <p class="resume-url-badge">
+                <i class="fas fa-link me-1"></i>
+                Public Resume URL: <code>{{ request.url }}</code>
+              </p>
+            </div>
+          </div>
+          <div class="resume-actions mt-4 d-flex gap-3">
+            <a href="{{ resume.s3_url }}" target="_blank" class="btn btn-primary-custom">
+              <i class="fas fa-download me-2"></i>Download Resume
+            </a>
+            <a href="{{ resume.s3_url }}" target="_blank" class="btn btn-outline-custom">
+              <i class="fas fa-eye me-2"></i>View PDF
+            </a>
+          </div>
+          <div class="resume-note mt-4">
+            <i class="fab fa-aws me-2"></i>
+            This file is securely hosted on <strong>AWS S3</strong> and publicly accessible via this URL.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

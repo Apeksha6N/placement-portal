@@ -1,0 +1,181 @@
+# PlaceReady — Deployment Guide
+# Cloud-Based Placement Preparation Portal using AWS
+
+## ─────────────────────────────────────────────────────────────
+## STEP 0: BEFORE YOU START
+## ─────────────────────────────────────────────────────────────
+You need:
+- AWS Account (Free Tier is fine)
+- Basic terminal knowledge
+
+Project folder: placement-portal/
+
+## ─────────────────────────────────────────────────────────────
+## STEP 1: CREATE S3 BUCKETS (5 mins)
+## ─────────────────────────────────────────────────────────────
+Go to AWS Console → S3 → Create Bucket
+
+Create these 3 buckets (use any unique names):
+  1. placement-resumes-yourname   (store resumes)
+  2. placement-notes-yourname     (store notes)
+  3. placement-backups-yourname   (store backups)
+
+Settings for each bucket:
+  - Region: ap-south-1 (Mumbai) — or your preferred region
+  - Block Public Access: UNCHECK "Block all public access" for resumes + notes
+  - Click Create Bucket
+
+Add this Bucket Policy to resumes + notes buckets (not backup):
+Go to → Bucket → Permissions → Bucket Policy → Paste this:
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::YOUR-BUCKET-NAME/*"
+    }
+  ]
+}
+(Replace YOUR-BUCKET-NAME with actual bucket name)
+
+## ─────────────────────────────────────────────────────────────
+## STEP 2: CREATE IAM USER (3 mins)
+## ─────────────────────────────────────────────────────────────
+Go to AWS Console → IAM → Users → Add Users
+
+  Name: placement-portal-user
+  Access: Programmatic access (Access Key)
+
+Attach Policy:
+  - AmazonS3FullAccess
+
+Click Create User → Download credentials CSV
+
+Open aws_config.py and paste:
+  AWS_ACCESS_KEY_ID     = "AKIAXXXXXXXXXX"
+  AWS_SECRET_ACCESS_KEY = "xxxxxxxxxxxxxxxxxxxxxxxxxx"
+  S3_RESUME_BUCKET      = "placement-resumes-yourname"
+  S3_NOTES_BUCKET       = "placement-notes-yourname"
+  S3_BACKUP_BUCKET      = "placement-backups-yourname"
+
+## ─────────────────────────────────────────────────────────────
+## STEP 3: SET UP DATABASE (choose one option)
+## ─────────────────────────────────────────────────────────────
+
+OPTION A — Local MySQL (easier for demo):
+  Install MySQL on your laptop
+  mysql -u root -p
+  Run: source db_schema.sql
+  In aws_config.py: DB_HOST = "127.0.0.1"
+
+OPTION B — AWS RDS (better for marks):
+  Go to AWS Console → RDS → Create Database
+  - Engine: MySQL
+  - Template: Free Tier
+  - DB Instance: db.t3.micro
+  - DB Name: placement_portal
+  - Username: admin
+  - Set a password
+  - Public Access: YES (for now)
+  - Create Database
+
+  Wait 5 mins → copy the Endpoint from RDS console
+  In aws_config.py: DB_HOST = "your-rds-endpoint.rds.amazonaws.com"
+  
+  Then run schema:
+  mysql -h YOUR_RDS_ENDPOINT -u admin -p < db_schema.sql
+
+## ─────────────────────────────────────────────────────────────
+## STEP 4: LAUNCH EC2 INSTANCE (10 mins)
+## ─────────────────────────────────────────────────────────────
+Go to AWS Console → EC2 → Launch Instance
+
+  Name: placement-portal-server
+  OS: Ubuntu 22.04 LTS
+  Instance type: t2.micro (Free Tier)
+  Key pair: Create new → download .pem file
+  Security Group: Allow ports:
+    - 22 (SSH)
+    - 80 (HTTP)
+    - 5000 (Flask — during dev)
+
+Click Launch Instance
+
+## ─────────────────────────────────────────────────────────────
+## STEP 5: DEPLOY CODE ON EC2
+## ─────────────────────────────────────────────────────────────
+# On your laptop — copy files to EC2:
+scp -i your-key.pem -r placement-portal/ ubuntu@YOUR-EC2-IP:~/
+
+# SSH into EC2:
+ssh -i your-key.pem ubuntu@YOUR-EC2-IP
+
+# On EC2 — install dependencies:
+sudo apt update
+sudo apt install python3-pip python3-venv -y
+cd placement-portal
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+
+# Run the app:
+python3 app.py
+
+# Your portal is now live at: http://YOUR-EC2-IP:5000
+
+## ─────────────────────────────────────────────────────────────
+## STEP 6: VERIFY ALL 8 MODULES WORK
+## ─────────────────────────────────────────────────────────────
+Module 1 — Visit http://YOUR-EC2-IP:5000          (static landing page)
+Module 2 — Register → Visit /portfolio/{user_id}   (portfolio hosting)
+Module 3 — Login → Upload → file appears in S3    (file upload)
+Module 4 — Visit /resume/{user_id}                (resume public URL)
+Module 5 — Visit /notes                           (notes sharing)
+Module 6 — Check RDS/MySQL has data               (separate DB)
+Module 7 — Admin panel → Run Backup               (S3 backup)
+Module 8 — Login as admin                         (secure admin access)
+
+## ─────────────────────────────────────────────────────────────
+## STEP 7: ADMIN LOGIN
+## ─────────────────────────────────────────────────────────────
+Email:    admin
+Password: admin@123  (as set in aws_config.py)
+
+## ─────────────────────────────────────────────────────────────
+## DEMO FLOW (for viva)
+## ─────────────────────────────────────────────────────────────
+1. Open http://YOUR-EC2-IP:5000  → Show landing page
+2. Click Register → Create student account
+3. Login → Dashboard
+4. Upload a resume PDF → Show it appears in S3 console
+5. Visit /resume/{id}  → Show public URL
+6. Upload notes → Visit /notes → Shows for all students
+7. Edit portfolio → /portfolio/{id}
+8. Login as admin → Show admin panel, user list, file list
+9. Click "Run Backup" → Show backup bucket fills up in S3
+
+## ─────────────────────────────────────────────────────────────
+## ARCHITECTURE DIAGRAM (to show faculty)
+## ─────────────────────────────────────────────────────────────
+
+Browser
+  ↓ HTTP
+EC2 (Ubuntu + Flask app)
+  ↓ boto3 SDK       ↓ pymysql
+S3 Buckets         RDS MySQL
+  ↙ resumes          ↓ user data
+  ↙ notes            ↓ file metadata
+  ↙ backups
+IAM User (credentials in aws_config.py)
+Security Groups (ports 22, 80, 5000)
+
+## ─────────────────────────────────────────────────────────────
+## COMMON ERRORS
+## ─────────────────────────────────────────────────────────────
+"Access Denied" on S3      → Check IAM policy has S3FullAccess
+"Can't connect to MySQL"   → Check DB_HOST and Security Group
+"Module not found"         → Run: pip install -r requirements.txt
+Port 5000 not working      → Add port 5000 to EC2 Security Group

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}About — PlaceReady{% endblock %}
+{% block content %}
+<section class="page-hero py-5">
+  <div class="container text-center">
+    <h1 class="page-hero-title">About PlaceReady</h1>
+    <p class="page-hero-sub">A cloud-native placement preparation platform built on AWS</p>
+  </div>
+</section>
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-md-6">
+        <h3 class="mb-3">What is PlaceReady?</h3>
+        <p>PlaceReady is a full-stack cloud application developed by engineering students, for engineering students. It demonstrates real-world AWS cloud architecture including EC2, S3, RDS, and IAM.</p>
+        <p>Students can upload resumes, share interview notes, build portfolios, and prepare for placements — all in one platform backed by AWS cloud infrastructure.</p>
+        <ul class="about-list mt-3">
+          <li><i class="fas fa-check-circle me-2"></i>EC2 — Hosts the Flask application</li>
+          <li><i class="fas fa-check-circle me-2"></i>S3 — Stores resumes, notes, and backups</li>
+          <li><i class="fas fa-check-circle me-2"></i>RDS — MySQL database for user data</li>
+          <li><i class="fas fa-check-circle me-2"></i>IAM — Secures admin access</li>
+        </ul>
+      </div>
+      <div class="col-md-6">
+        <div class="about-arch-card">
+          <h5 class="mb-3"><i class="fab fa-aws me-2"></i>Architecture Overview</h5>
+          <div class="arch-list">
+            <div class="arch-item"><span class="arch-label">Frontend</span><span class="arch-val">HTML + Bootstrap + Flask Templates</span></div>
+            <div class="arch-item"><span class="arch-label">Backend</span><span class="arch-val">Python Flask on EC2</span></div>
+            <div class="arch-item"><span class="arch-label">Storage</span><span class="arch-val">AWS S3 (3 buckets)</span></div>
+            <div class="arch-item"><span class="arch-label">Database</span><span class="arch-val">MySQL / AWS RDS</span></div>
+            <div class="arch-item"><span class="arch-label">Security</span><span class="arch-val">IAM Roles + Security Groups</span></div>
+            <div class="arch-item"><span class="arch-label">Backup</span><span class="arch-val">Daily S3 cross-bucket copy</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

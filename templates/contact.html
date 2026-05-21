@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Contact — PlaceReady{% endblock %}
+{% block content %}
+<section class="page-hero py-5">
+  <div class="container text-center">
+    <h1 class="page-hero-title">Contact Us</h1>
+    <p class="page-hero-sub">Get in touch with the PlaceReady team</p>
+  </div>
+</section>
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="auth-card">
+          <div class="contact-info mb-4">
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>placement@college.edu</span>
+            </div>
+            <div class="contact-item">
+              <i class="fab fa-aws"></i>
+              <span>Hosted on AWS EC2 · Mumbai Region (ap-south-1)</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-university"></i>
+              <span>Department of Computer Science & Engineering</span>
+            </div>
+          </div>
+          <p class="text-center" style="color: var(--text-muted); font-size: 0.9rem;">
+            This portal is a cloud computing academic project built using AWS services including EC2, S3, RDS, and IAM.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

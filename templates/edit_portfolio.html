@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Edit Portfolio — PlaceReady{% endblock %}
+{% block content %}
+<section class="auth-section py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-7">
+        <div class="auth-card">
+          <div class="auth-header text-center">
+            <div class="auth-icon"><i class="fas fa-id-card"></i></div>
+            <h2>Edit Your Portfolio</h2>
+            <p>Fill in your skills, projects, and links</p>
+          </div>
+          <form method="POST">
+            <div class="mb-3">
+              <label class="form-label">Bio / About You</label>
+              <textarea name="bio" class="form-control form-control-custom" rows="3"
+                placeholder="I'm a final year CS student passionate about backend development...">{{ pinfo.bio if pinfo else '' }}</textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Skills <small class="text-muted">(comma separated)</small></label>
+              <input type="text" name="skills" class="form-control form-control-custom"
+                placeholder="Python, Flask, AWS, MySQL, React"
+                value="{{ pinfo.skills if pinfo else '' }}"/>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Projects <small class="text-muted">(one per line)</small></label>
+              <textarea name="projects" class="form-control form-control-custom" rows="4"
+                placeholder="Cloud Placement Portal using AWS&#10;E-commerce site with Django&#10;Chat app using Socket.io">{{ pinfo.projects if pinfo else '' }}</textarea>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">LinkedIn URL</label>
+                <input type="url" name="linkedin" class="form-control form-control-custom"
+                  placeholder="https://linkedin.com/in/yourname"
+                  value="{{ pinfo.linkedin if pinfo else '' }}"/>
+              </div>
+              <div class="col-md-6 mb-4">
+                <label class="form-label">GitHub URL</label>
+                <input type="url" name="github" class="form-control form-control-custom"
+                  placeholder="https://github.com/yourname"
+                  value="{{ pinfo.github if pinfo else '' }}"/>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary-custom w-100">
+              <i class="fas fa-save me-2"></i>Save Portfolio
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
