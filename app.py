@@ -240,15 +240,21 @@ def view_resume(user_id):
 
 @app.route('/notes')
 def notes():
-    db = get_db()
-    with db.cursor() as cur:
-        cur.execute(
-            "SELECT u.*, us.name, us.branch FROM uploads u JOIN users us ON u.user_id=us.id "
-            "WHERE u.file_type='notes' ORDER BY u.uploaded_at DESC"
-        )
-        all_notes = cur.fetchall()
-    db.close()
-    return render_template('notes.html', notes=all_notes)
+    sample_notes = [
+        {
+            'title': 'DBMS Notes',
+            'filename': 'dbms.pdf'
+        },
+        {
+            'title': 'CN Interview Prep',
+            'filename': 'cn.pdf'
+        }
+    ]
+
+    return render_template(
+        'notes.html',
+        notes=sample_notes
+    )
 
 # ══════════════════════════════════════════════════════════════
 #   PORTFOLIO (Member 1 - Module 2)
